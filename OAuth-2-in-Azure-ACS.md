@@ -1,3 +1,6 @@
+
+### Authorization code grant
+
 ACS has support for OAuth 2 Authorization code flow. But because ACS has no knowledge of your users passwords and what data to approve access to, you need to implement the first steps in your own resource application. 
 When users give permission for an app, the resource server register a so called Delegation in ACS. The delegation consist of:
 
