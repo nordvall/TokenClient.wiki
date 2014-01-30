@@ -2,6 +2,8 @@
 
 For information about obtaining management credentials and registering clients, see [[ACS administration]].
 
+## OAuth Flows
+
 ### Authorization code grant
 
 ACS has support for playing the Authorization Server role in the OAuth 2 Authorization code flow. Because ACS has no knowledge of your users passwords and what data to approve access to, you need to implement the Resource Server parts in your own application. 
