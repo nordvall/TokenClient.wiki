@@ -177,6 +177,7 @@ The client extracts the access code from the returned URL and builds the followi
 Parameters:
 
 Name  | Value  | Example
+------|--------|--------
 grant_type | the OAuth 2 grant type | Always authorization_code in this case.
 client_id | the ID of the Client, registered as Service Identity in ACS | abc
 client_secret | One of the passwords of the client, registered for the Service Identity in ACS  | 123
