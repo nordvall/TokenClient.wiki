@@ -51,7 +51,7 @@ Response:
         { "Id": "20628923", "Name": "clientname", "Description": "test", "RedirectAddress": http://client.com,  "SystemReserved": false, "Version": "AAAAAAAvj4c=" }
         ] } }
 
-The Id is 20628923.
+The ServiceIdentityId is 20628923.
 
 Then you need to get the ACS Int64 Id of the Resource:
 
@@ -70,10 +70,57 @@ Response:
             { "Id": "20629044", "Name": "ToDoApp", "DisplayName": null, "Description": null, "TokenType": "JWT", "TokenLifetime": 600, "AsymmetricTokenEncryptionRequired": false, "SystemReserved": false }
         ] } }
 
-The Id is 20629044.
+The RelyingPartyId is 20629044.
 
 Then you can query for the delegation:
 
-3. If the delegation does not exist in ACS, the Resource Server needs to ask the user to confirm the request, and then create the delegation in ACS.
-4. When the delegation is in place, the Resource Server can ask ACS for an Authorization Code for the delegation.
-5. Redirect the user to the address found in redirect_uri, with the Authorization Code appended.
+    GET /v2/mgmt/service/Delegations?$filter=RelyingPartyId eq 20629044 and ServiceIdentityId eq 20628923 and NameIdentifier eq 'username' and IdentityProvider eq 'identityrealm' and Permissions eq 'Read' HTTP/1.1
+    Authorization: Bearer *token*
+    Host: xxx.accesscontrol.windows.net
+    Accept: application/json
+
+Delegation exists:
+
+    HTTP/1.1 200 OK
+
+    { "d" : { "results": [
+        { "Id": "20000164", "ServiceIdentityId": "20628923", "RelyingPartyId": "20629044", "IdentityProvider": "identityrealm", "NameIdentifier": "username", "Permissions": "Read", "AuthorizationCode": "YvKqykniq2hj7hxhp7pFjQ==" }
+        ] } } 
+
+The Authorization code is YvKqykniq2hj7hxhp7pFjQ==
+
+Delegation does not exist:
+
+    HTTP/1.1 200 OK
+
+    { "d" : { "results": [] } }
+
+##### Resource Server: Ask the user for permission
+
+Show an UI dialog that ask the user to give permission for the Client to access the data.
+
+##### Resource Server: Create the delegation
+
+If the user approve permission, the Resource Server creates the delegation in ACS.
+
+Request:
+
+    POST /v2/mgmt/service/Delegations HTTP/1.1
+    Authorization: Bearer *token*
+    Host: xxx.accesscontrol.windows.net
+    Accept: application/json
+    Content-Type: application/json
+
+    { "ServiceIdentityId": "20628923", "RelyingPartyId": "20629044", "IdentityProvider": "identityrealm", "NameIdentifier": "username", "Permissions": "Read" }
+
+Response:
+
+    HTTP/1.1 201 Created
+
+    { "d" : { "Id": "20000171", "ServiceIdentityId": "20628923", "RelyingPartyId": "20629044", "IdentityProvider": "identityrealm", "NameIdentifier": "username", "Permissions": "Read", "AuthorizationCode": "OBt8lExB8ZMMXsonQi6hRg==" } } }
+
+
+The authorization code is OBt8lExB8ZMMXsonQi6hRg==
+
+##### Redirect to Client with authorization code
+Now the Resource Server can redirect the user to the address found in redirect_uri, with the Authorization Code appended.
