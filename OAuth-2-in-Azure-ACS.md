@@ -17,3 +17,63 @@ When users give permission for an app, the Resource Server register a so called 
 
 After the delegation is in place ACS can generate authorization codes that your Resource Server hand off to your clients. The clients then procees with the authorization codes as a normal OAuth flow.
 
+#### Request permissions from users
+
+The **Resource Server** need to implement an *OAuth 2 authorization endpoint* in its web site. The endpoint address is, according to the OAuth specification, in following form: ?response_type=code&client_id=abc&redirect_uri=def&scope=ghi
+
+Here are the steps that needs to be performed when a user arrives at the endpoint:
+
+##### Resource Server: Ensure that the user is logged in
+This is done by your ordinary login mechanism.
+
+##### Resource Server: Check if the delegation is already created in ACS
+The delegation needs to have these attribues:
+* user: the logged in user id
+* identity provider: the identity provider claim of the logged in user
+* client: the Int64 id of the client found in client_id parameter
+* resource: the Int64 id of the relying party realm of the Resource Server, as registered in ACS
+* Permission: the permission level found in the scope parameter.
+
+First you need to get the ACS Int64 Id of the Client:
+
+Request:
+
+    GET /v2/mgmt/service/ServiceIdentities?$filter=Name eq 'clientname' HTTP/1.1
+    Authorization: Bearer *token*
+    Host: xxx.accesscontrol.windows.net
+    Accept: application/json
+
+Response:
+
+    HTTP/1.1 200 OK
+
+    { "d" : { "results": [
+        { "Id": "20628923", "Name": "clientname", "Description": "test", "RedirectAddress": http://client.com,  "SystemReserved": false, "Version": "AAAAAAAvj4c=" }
+        ] } }
+
+The Id is 20628923.
+
+Then you need to get the ACS Int64 Id of the Resource:
+
+Request:
+
+    GET /v2/mgmt/service/RelyingParties?$filter=Name eq 'ResourceName' HTTP/1.1
+    Authorization: Bearer *token*
+    Host: xxx.accesscontrol.windows.net
+    Accept: application/json
+
+Response:
+
+    HTTP/1.1 200 OK
+
+    { "d" : {"results": [
+            { "Id": "20629044", "Name": "ToDoApp", "DisplayName": null, "Description": null, "TokenType": "JWT", "TokenLifetime": 600, "AsymmetricTokenEncryptionRequired": false, "SystemReserved": false }
+        ] } }
+
+The Id is 20629044.
+
+Then you can query for the delegation:
+
+3. If the delegation does not exist in ACS, the Resource Server needs to ask the user to confirm the request, and then create the delegation in ACS.
+4. When the delegation is in place, the Resource Server can ask ACS for an Authorization Code for the delegation.
+5. Redirect the user to the address found in redirect_uri, with the Authorization Code appended.
