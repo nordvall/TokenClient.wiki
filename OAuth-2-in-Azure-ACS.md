@@ -1,10 +1,10 @@
-## Preparations
+# Preparations
 
 For information about obtaining management credentials and registering clients, see [[ACS administration]].
 
-## OAuth Flows
+# OAuth Flows
 
-### Authorization code grant
+## 1. Authorization code grant
 
 ACS has support for playing the Authorization Server role in the OAuth 2 Authorization code flow. Because ACS has no knowledge of your users passwords and what data to approve access to, you need to implement the Resource Server parts in your own application. 
 
@@ -17,16 +17,16 @@ When users give permission for an app, the Resource Server register a so called 
 
 After the delegation is in place ACS can generate authorization codes that your Resource Server hand off to your clients. The clients then procees with the authorization codes as a normal OAuth flow.
 
-#### Request permissions from users
+### 1.1 Request permissions from users
 
 The **Resource Server** need to implement an *OAuth 2 authorization endpoint* in its web site. The endpoint address is, according to the OAuth specification, in following form: ?response_type=code&client_id=abc&redirect_uri=def&scope=ghi
 
 Here are the steps that needs to be performed when a user arrives at the endpoint:
 
-##### Resource Server: Ensure that the user is logged in
+#### 1.1.1 Resource Server: Ensure that the user is logged in
 This is done by your ordinary login mechanism.
 
-##### Resource Server: Check if the delegation is already created in ACS
+#### 1.1.2 Resource Server: Check if the delegation is already created in ACS
 The delegation needs to have these attribues:
 * user: the logged in user id
 * identity provider: the identity provider claim of the logged in user
@@ -95,11 +95,11 @@ Delegation does not exist:
 
     { "d" : { "results": [] } }
 
-##### Resource Server: Ask the user for permission
+#### 1.1.3 Resource Server: Ask the user for permission
 
 Show an UI dialog that ask the user to give permission for the Client to access the data.
 
-##### Resource Server: Create the delegation
+#### 1.1.4 Resource Server: Create the delegation
 
 If the user approve permission, the Resource Server creates the delegation in ACS.
 
@@ -122,5 +122,19 @@ Response:
 
 The authorization code is OBt8lExB8ZMMXsonQi6hRg==
 
-##### Redirect to Client with authorization code
-Now the Resource Server can redirect the user to the address found in redirect_uri, with the Authorization Code appended.
+## 1.2 Return authorization code to Client
+Now the Resource Server can redirect the user to the address found in redirect_uri, with the UrlEncoded Authorization Code appended. By OAuth definition the url is in the following format: 
+
+?code=OBt8lExB8ZMMXsonQi6hRg%3D%3D
+
+## 1.3 Client: Ask ACS for an access token
+The client extracts the access code from the returned URL and builds the following token request:
+
+    POST /v2/oauth2-13/ HTTP/1.1
+    Host: xxx.accesscontrol.windows.net
+    Content-Type: application/x-www-form-urlencoded
+    Accept: application/json
+    Content-Length: 193
+
+    grant_type=authorization_code&client_id=abc&client_secret=123&redirect_uri=http://&code=OBt8lExB8ZMMXsonQi6hRg%3D%3D&scope=http%3A%2F%2Ftodoapp.com%2F
+
