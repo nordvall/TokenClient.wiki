@@ -1,4 +1,3 @@
-
 ## Protocol support
 ### OAuth 2.0
 
@@ -6,7 +5,7 @@
 ---------------------------------|----------|----------|----------
 Authorization Code Grant |     ?    |     ?    |  partly
 Implicit Grant      |     ?    |     ?    |   no
-Resource Owner Credentials Grant  |    no    |     ?    |  yes
+Resource Owner Credentials Grant  |    no    |     ?    |  no
 Client Credentials Grant        |    ?     |    yes   |  yes
 
 
