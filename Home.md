@@ -5,7 +5,7 @@
 ---------------------------------|----------|----------|----------
 Authorization Code Grant |     ?    |     ?    |  partly
 Implicit Grant      |     ?    |     ?    |   no
-Resource Owner Credentials Grant  |    no    |     ?    |  no
+Resource Owner Credentials Grant  |    no    |     no    |  no
 Client Credentials Grant        |    ?     |    yes   |  yes
 
 
