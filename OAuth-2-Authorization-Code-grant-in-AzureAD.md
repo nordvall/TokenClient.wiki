@@ -92,6 +92,7 @@ Request:
 Parameters:
 
 parameter | value | example
+----------|-------|--------
 grant_type | the OAuth 2 grant type | always refresh_token in this case
 client_id | same client id that was used to get the first access token | a guid
 client_secret | one of the valid secret keys of the client | abc123
