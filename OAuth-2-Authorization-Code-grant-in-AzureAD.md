@@ -78,3 +78,37 @@ Response:
 
 Now you can grab the access_token and use it for 3599 seconds.
 
+### 4. Client uses the refresh token to renew the access token
+
+Request:
+
+    POST /instanceid/oauth2/token HTTP/1.1
+    Content-Type: application/x-www-form-urlencoded
+    Host: login.windows.net
+    Content-Length: 565
+
+    grant_type=refresh_token&client_id=246e3879-8495-49fc-ad95-d79521b6ed94&client_secret=abc123&refresh_token=xyz
+
+Parameters:
+
+parameter | value | example
+grant_type | the OAuth 2 grant type | always refresh_token in this case
+client_id | same client id that was used to get the first access token | a guid
+client_secret | one of the valid secret keys of the client | abc123
+refresh_token | the refresh token you received along with the first access token | zzz
+
+Response:
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json; charset=utf-8
+
+    {
+        "access_token":"*token*",
+        "token_type":"Bearer",
+        "expires_in":"3600",
+        "expires_on":"1391178126",
+        "resource":"https://graph.windows.net",
+        "scope":"62e90394-69f5-4237-9190-012177145e10"
+    }
+
+Note that there is no refresh token in this response. However, the old refresh token is valid for subsequent requests.
