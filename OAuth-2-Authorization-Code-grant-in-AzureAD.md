@@ -33,24 +33,48 @@ Response:
 
 Here the Client browser get the Authorization code delivered to its redirect url.
 
-### 3. Client request access token (fail)
+### 3. Client request access token
 
 Request:
 
-    POST instanceid/oauth2/token?api-version=1.0
+    POST instanceid/oauth2/token
     Content-Type: application/x-www-form-urlencoded
     Host: login.windows.net
     Content-Length: 624
 
-    grant_type=authorization_code&client_id=16caf492-f9b9-4feb-bce1-3a4d8bcf04eb&client_secret=password&resource=https%3A%2F%2Fgraph.windows.net&code=abc123
+    grant_type=authorization_code&client_id=246e3879-8495-49fc-ad95-d79521b6ed94&client_secret=password1&code=abc123&session_state=7d85d7b7-b157-46c3-ae7e-9f4f2a443aa3
+
+Parameters: 
+
+parameter | value | example
+----------|-------|---------
+grant_type| the OAuth 2 grant type | always **authorization_code** in this case
+client_id | the Client id guid of the requesting client | a guid found in the management portal
+client_secret | one of the secret keys of the client application, as created in the management portal | abc123
+code | the OAuth authorization code | abc123
+session_state | the state guid from the session_state parameter delivered to the redirect url in the previous step
+
+Note that the following parameters are not necessary in this step:
+* resource
+* redirect_uri
+
+Also note that the ?api-version=1.0 url parameter must be omitted, because the authorization code grant was not supported in the 1.0 version.
 
 Response:
 
-    HTTP/1.1 400 Bad Request
+    HTTP/1.1 200 OK
     Content-Type: application/json; charset=utf-8
 
     {
-        "error":"unsupported_grant_type",
-        "error_description":"ACS70003: The access grant \u0027authorization_code\u0027 is not supported."
+        "access_token":"*token*",
+        "token_type":"Bearer",
+        "expires_in":"3599",
+        "expires_on":"1391176643",
+        "resource":"https://graph.windows.net",
+        "refresh_token":"*token*",
+        "scope":"62e90394-69f5-4237-9190-012177145e10",
+        "id_token":"*token*"
     }
+
+Now you can grab the access_token and use it for 3599 seconds.
 
