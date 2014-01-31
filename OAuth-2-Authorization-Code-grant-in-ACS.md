@@ -183,3 +183,17 @@ client_id | the ID of the Client, registered as Service Identity in ACS | abc
 client_secret | One of the passwords of the client, registered for the Service Identity in ACS  | 123
 redirect_uri | The url to the Client application, as registered in the redirect_uri attribute of the Service Identity in ACS | http://myapp.com
 
+Response:
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json; charset=utf-8
+
+    {
+        "token_type":"urn:ietf:params:oauth:token-type:jwt",
+        "access_token":"*token*",
+        "expires_in":"599",
+        "refresh_token":"y8Bi38tP6h5u14pdu5zaZg==",
+        "scope":"http://todoapp.com/"
+    }
+
+Now you can grab the access_token and use it for 599 seconds. After that, you can use the refresh_token to get another access token.
