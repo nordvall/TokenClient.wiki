@@ -197,3 +197,40 @@ Response:
     }
 
 Now you can grab the access_token and use it for 599 seconds. After that, you can use the refresh_token to get another access token.
+
+## 4. Client: Use the refresh token to renew the access token
+
+Request:
+
+    POST /v2/oauth2-13/ HTTP/1.1
+    Host: xxx.accesscontrol.windows.net
+    Content-Type: application/x-www-form-urlencoded
+    Content-Length: 193
+
+    grant_type=refresh_token&client_id=abc&client_secret=123&redirect_uri=http://myapp.com&refresh_token=y8Bi38tP6h5u14pdu5zaZg%3D%3D&scope=http%3A%2F%2Ftodoapp.com%2F
+
+Parameters:
+
+Parameter | Value | Example
+----------|-------|--------
+grant_type|the OAuth 2 grant type | Always refresh_token in this case
+client_id |the id of the Client, as registered under ServiceIdentities in ACS | user1
+client_secret | one of the valid passwords of the Client, must match the client of the original token request | password1
+redirect_uri | the redirect uri of the client, as registered for the Client in ACS | http://myapp.com
+refresh_token | the refresh token you received when you got your first access token | 897bcdiuy8327
+scope | the application you need an access token to, must match the scope from the initial token request
+
+
+Response:
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json; charset=utf-8
+
+    {
+        "token_type":"urn:ietf:params:oauth:token-type:jwt",
+        "access_token":"*token*",
+        "expires_in":"599",
+        "scope":"http://todoapp.com/"
+    }
+
+Note that there is no new refresh token supplied this time, but you can continue to use the old refresh token multiple times.
