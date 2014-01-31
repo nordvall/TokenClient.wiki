@@ -4,7 +4,7 @@
                                  | ADFS 3.0 | Azure AD | Azure ACS
 ---------------------------------|----------|----------|----------
 Authorization Code Grant |     ?    |     ?    |  partly
-Implicit Grant      |     ?    |     ?    |   no
+Implicit Grant      |     ?    |     no    |   no
 Resource Owner Credentials Grant  |    no    |     no    |  no
 Client Credentials Grant        |    ?     |    yes   |  yes
 
