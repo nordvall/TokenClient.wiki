@@ -179,9 +179,10 @@ Parameters:
 Name  | Value  | Example
 ------|--------|--------
 grant_type | the OAuth 2 grant type | Always authorization_code in this case.
-client_id | the ID of the Client, registered as Service Identity in ACS | abc
-client_secret | One of the passwords of the client, registered for the Service Identity in ACS  | 123
+client_id | the ID of the Client, registered as Service Identity in ACS | user1
+client_secret | One of the passwords of the client, registered for the Service Identity in ACS  | pasword1
 redirect_uri | The url to the Client application, as registered in the redirect_uri attribute of the Service Identity in ACS | http://myapp.com
+scope | the application you need an access token for | http://todoapp.com
 
 Response:
 
@@ -218,7 +219,7 @@ client_id |the id of the Client, as registered under ServiceIdentities in ACS | 
 client_secret | one of the valid passwords of the Client, must match the client of the original token request | password1
 redirect_uri | the redirect uri of the client, as registered for the Client in ACS | http://myapp.com
 refresh_token | the refresh token you received when you got your first access token | 897bcdiuy8327
-scope | the application you need an access token to, must match the scope from the initial token request
+scope | the application you need an access token to, must match the scope from the initial token request | http://todoapp.com
 
 
 Response:
