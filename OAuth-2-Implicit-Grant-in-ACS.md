@@ -11,4 +11,4 @@ This grant is not supported in ACS.
 * ACS has no authorization endpoint to send the request to, 
 * ACS has also no knowledge of the end user credentials to be able to authenticate them.
 
-Your own backend application could teoretically implement this grant, as in Authorization Code grant. But you need both the client_id and client_secret to get an access token from ACS, and your application has no, or at least should not have, knowledge of the client secret.
+Your own backend application could teoretically implement this grant, as in Authorization Code grant. But you need both the client_id and client_secret to get an access token from ACS, and your backend application has no, or at least should not have, knowledge of the client secret.
