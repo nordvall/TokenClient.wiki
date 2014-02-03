@@ -34,3 +34,8 @@ Both Clients and Resource Servers are considered as Applications in Azure AD. Th
 * consume data from applications (be a Client).
 
 The granted permissions, that means the combination of client, user and resource, are stored in AzureAD as a **Permission**-object.
+
+## External references
+
+* [[The Windows Azure AD Application Model|http://www.cloudidentity.com/blog/2013/04/16/the-windows-azure-ad-application-model/]]
+* [[Entity and Type Reference|http://msdn.microsoft.com/en-us/library/windowsazure/dn151470.aspx]]
