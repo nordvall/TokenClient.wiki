@@ -14,6 +14,7 @@ For the details, see:
 
 * [[OAuth 2 in ACS]]
 * [[OAuth 2 in AzureAD]]
+* [[OAuth 2 in ADFS]]
 
 ### OAuth Wrap
 
