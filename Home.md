@@ -3,18 +3,19 @@
 
 For the basics, see [[OAuth 2 overview]].
 
-                                 | ADFS 3.0 | Azure AD | Azure ACS
----------------------------------|----------|----------|----------
-Authorization Code Grant |     yes    |     yes    |  partly
-Implicit Grant      |     no    |     no    |   no
-Resource Owner Credentials Grant  |    no    |     no    |  no
-Client Credentials Grant        |    no     |    yes   |  yes
+                                 | ADFS 3.0 | Azure AD | Azure ACS | Microsoft.Owin.Security.OAuth
+---------------------------------|----------|----------|-----------|------------------------------
+Authorization Code Grant |     yes    |     yes    |  partly   | partly
+Implicit Grant      |     no    |     no    |   no  | partly
+Resource Owner Credentials Grant  |    no    |     no    |  no| partly
+Client Credentials Grant        |    no     |    yes   |  yes | partly
 
 For the details, see: 
 
 * [[OAuth 2 in ACS]]
 * [[OAuth 2 in AzureAD]]
 * [[OAuth 2 in ADFS]]
+* [[OAuth 2 in Microsoft.Owin.Security.OAuth]]
 
 ### OAuth Wrap
 
