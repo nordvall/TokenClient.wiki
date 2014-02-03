@@ -1,40 +1,7 @@
-# Participants
+## Overview
 
-This flow has the following participants:
+Also see [[OAuth 2 in ACS]].
 
-### Resource Server
-Is a web application containing user data. 
-
-Prerequisities:
-
-* The resource server needs to be registered as a relying party in ACS,
-* The resource server needs to be configured for federated authentication with ACS. 
-* The resource server needs to have a Management Credetial registered in ACS, to be able to register its clients and delegations.
-
-### The Resource Owner
-Is an end user of the web application. Has some data stored in the Resource server.
-
-In this flow you need:
-
-* The nameidentifier claim of the user
-* The identityprovider claim
-
-### The Client
-The Client is a third party application that wants to access the user data at the Resource Server.
-
-The Client needs to be registered as a Service Identity in ACS, and have these attributes set:
-
-* The name
-* The redirect url
-* A password
-
-### The Authorization Server
-The role of the authorization server is played by ACS in this case
-
-
-For information about obtaining management credentials and registering clients, see [[ACS administration]].
-
-## Preface
 ACS has support for playing the Authorization Server role in the OAuth 2 Authorization code flow. Because ACS has no knowledge of your users passwords and what data to approve access to, you need to implement the Resource Server parts in your own application. 
 
 When users give permission for an app, the Resource Server register a so called Delegation in ACS. The delegation consist of:
@@ -45,6 +12,24 @@ When users give permission for an app, the Resource Server register a so called 
 * Optionally, an arbitrary permission string, mostly called "scope" in OAuth 
 
 After the delegation is in place ACS can generate authorization codes that your Resource Server hand off to your clients. The clients then procees with the authorization codes as a normal OAuth flow.
+
+## Prerequisities
+
+* The resource server needs to be configured for federated authentication with ACS. 
+* The resource server needs to have a Management Credetial registered in ACS, to be able to register its clients and delegations.
+* The Client needs to be registered as a Service Identity in ACS, and have these attributes set:
+* * The name
+* * The redirect url
+* * A password
+
+When a user approves permission, you need to obtain:
+
+* The nameidentifier claim of the user
+* The identityprovider claim
+
+...as they are needed to register the delegation. They can be obtained from the logged in user's claims.
+
+For information about obtaining management credentials and registering clients, see [[ACS administration]].
 
 ## Running the flow
 ### 1. Request permissions from the Resource Owner
@@ -75,6 +60,13 @@ Request:
     Host: xxx.accesscontrol.windows.net
     Accept: application/json
 
+Parameters 
+
+parameter | value | example
+----------|-------|--------
+Name | The name of the Client, as registered under Service Identities in ACS | ToDoApp
+
+
 Response:
 
     HTTP/1.1 200 OK
@@ -95,6 +87,13 @@ Request:
     Host: xxx.accesscontrol.windows.net
     Accept: application/json
 
+Parameters 
+
+parameter | value | example
+----------|-------|--------
+Name | The name of the Resource Server, as registered under Relying partyies in ACS. | ToDoSite
+
+
 Response:
 
     HTTP/1.1 200 OK
@@ -112,6 +111,16 @@ Now you can query for the delegation:
     Authorization: Bearer *token*
     Host: xxx.accesscontrol.windows.net
     Accept: application/json
+
+Parameters 
+
+parameter | value | example
+----------|-------|--------
+RelyingPartyId | The Int64 id of the Resource server, as obtained above. | 20629044
+ServiceIdentityId | The Int64 id of the Client, as obtained above. | 20628923
+NameIdentifier | The claims user name of the user. You can find it in the nameidentifier claim of the logged in user. | someone@example.com
+IdentityProvider | The identityprovider claim of the currently logged in user | http://adfs.exampe.com/some/uri
+Permissions | The permission level that the Client asks for. You find it in the "scope" query string value | Read
 
 Delegation exists:
 
@@ -148,6 +157,10 @@ Request:
     Content-Type: application/json
 
     { "ServiceIdentityId": "20628923", "RelyingPartyId": "20629044", "IdentityProvider": "identityrealm", "NameIdentifier": "username", "Permissions": "Read" }
+
+Parameters:
+
+See under "1.2.3 Look for an existing delegation"
 
 Response:
 
