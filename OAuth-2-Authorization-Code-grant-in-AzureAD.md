@@ -113,3 +113,7 @@ Response:
     }
 
 Note that there is no refresh token in this response. However, the old refresh token is valid for subsequent requests.
+
+## External references
+
+* [[Using OAuth 2.0 Authorization Code Grant for delegated access of Directory via AAD Graph|http://blogs.msdn.com/b/aadgraphteam/archive/2013/05/17/using-oauth-2-0-authorization-code-grant-for-delegated-access-of-directory-via-aad-graph.aspx]]
