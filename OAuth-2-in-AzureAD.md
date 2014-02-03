@@ -20,6 +20,12 @@ Implicit | [[Not supported|OAuth 2 Implicit Grant in AzureAD]]
 Client credentials | [[Supported|OAuth 2 Client Credentials grant in AzureAD]]
 Resource owner password credentials | [[Not supported|OAuth 2 Resource Owner Password Credentials grant in AzureAD]]
 
+### Endpoints
+
+Token endpoint: https://login.windows.net/instanceguid/oauth2/token
+
+Authorization endpoint: https://login.windows.net/instanceguid/oauth2/authorize
+
 
 ## Glossary
 
