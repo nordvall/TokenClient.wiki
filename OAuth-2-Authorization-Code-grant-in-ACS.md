@@ -248,3 +248,7 @@ Response:
     }
 
 Note that there is no new refresh token supplied this time, but you can continue to use the old refresh token multiple times.
+
+## External references
+
+* [[ACS v2 OAuth 2.0 Delegation Support Explained|http://blogs.msdn.com/b/adventurousidentity/archive/2011/09/18/acs-v2-oauth-2-0-delegation-support-explained.aspx]]
