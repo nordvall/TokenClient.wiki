@@ -1,0 +1,22 @@
+## Capabilities
+ACS plays the **Authorization Server** role in OAuth 2 terms.
+
+### Supported flows
+ACS supports these flows:
+
+OAuth grant | ACS support
+------------|------------
+Authorization Code | [[Supported|OAuth 2 Authorization Code grant in ACS]]
+Implicit | [[Not supported|OAuth 2 Implicit Grant in ACS]]
+Client credentials | [[Supported|OAuth 2 Client Credentials grant in ACS]]
+Resource owner password credentials | [[Not supported|OAuth 2 Resource Owner Password Credentials grant in ACS]]
+
+
+## Glossary
+
+OAuth 2 term | ACS name
+-------------|----------------
+Resource Server | Relying party
+Client | Service identity
+
+
