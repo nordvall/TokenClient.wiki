@@ -15,6 +15,7 @@ Resource owner password credentials | [[Not supported|OAuth 2 Resource Owner Pas
 ### Endpoints
 
 Token endpoint: https://abc.accesscontrol.windows.net/v2/oauth2-13/
+
 No authorization endpoint.
 
 ## Glossary
