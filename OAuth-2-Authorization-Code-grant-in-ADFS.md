@@ -20,9 +20,6 @@ See [[ADFS Administration]] for more information about registering clients.
 
 Response:
 
-    HTTP 302 Found
-    Location: https://your.adfs.server/adfs/oauth2/authorize/wia?response_type=code&client_id=MyClient&resource=urn%3Apepsi%3Atest&redirect_uri=http%3A%2F%2Flocalhost%2F
-
 Internet Explorer browsers are redirected to adfs/oauth2/authorize/wia, an endpoint presumably able to authenticate with the Windows Integrated Authentication protocol (NTLM). This allows for single sign on experience in Microsoft environments.
 
 Other browsers are presented with a HTML login form.
