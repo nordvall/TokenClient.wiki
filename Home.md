@@ -1,7 +1,7 @@
 ## Protocol support
 ### OAuth 2.0
 
-For the basics, see [[The OAuth 2.0 Protocol]].
+For the basics, see [[OAuth 2 overview]].
 
                                  | ADFS 3.0 | Azure AD | Azure ACS
 ---------------------------------|----------|----------|----------
