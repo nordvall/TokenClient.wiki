@@ -20,3 +20,7 @@ Resource Server | Relying party
 Client | Service identity
 
 The granted permissions, that means the combination of client, user, resource, and permission scope, are stored in ACS as a **Delegation**-object.
+
+## External references
+
+* [[ACS Management Service API Reference|http://msdn.microsoft.com/en-us/library/windowsazure/hh278947.aspx]]
