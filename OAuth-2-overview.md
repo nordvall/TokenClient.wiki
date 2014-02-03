@@ -49,3 +49,9 @@ This simplifies the flow, but also has some weaker security:
 In most public OAuth implementeations, for example Facebook and LinkedIn, plays both the roles of Resource Server and Authorization Server and the Authorization Code Grant is used.
 
 The Microsoft offerings, like ACS and ADFS, are just Authorization Servers and you implement the Resource Server yourself. That is quite natural - users do not store any data in ACS or ADFS.
+
+Implementations:
+
+* [[OAuth 2 in ACS]]
+* [[OAuth 2 in AzureAD]]
+* [[OAuth 2 in ADFS]]
