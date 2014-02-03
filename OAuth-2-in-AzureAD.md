@@ -37,5 +37,5 @@ The granted permissions, that means the combination of client, user and resource
 
 ## External references
 
-* [[The Windows Azure AD Application Model|http://www.cloudidentity.com/blog/2013/04/16/the-windows-azure-ad-application-model/]]
-* [[Entity and Type Reference|http://msdn.microsoft.com/en-us/library/windowsazure/dn151470.aspx]]
+* [[The Windows Azure AD Application Model|http://www.cloudidentity.com/blog/2013/04/16/the-windows-azure-ad-application-model/]] - cloudidentity.com
+* [[Entity and Type Reference|http://msdn.microsoft.com/en-us/library/windowsazure/dn151470.aspx]] - MSDN
