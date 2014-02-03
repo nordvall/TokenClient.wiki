@@ -15,7 +15,6 @@ For the details, see:
 * [[OAuth 2 in ACS]]
 * [[OAuth 2 in AzureAD]]
 * [[OAuth 2 in ADFS]]
-* [[OAuth 2 in Microsoft.Owin.Security.OAuth]]
 
 For developers, there is also the Microsoft.Owin.Security.OAuth components, which has a base implementation of **all** the OAuth 2 grants. See the details here: [[OAuth 2 in Microsoft.Owin.Security.OAuth]].
 
