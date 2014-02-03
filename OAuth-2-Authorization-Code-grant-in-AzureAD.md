@@ -1,4 +1,4 @@
-The Authorization Code grant is halfways supported by AzureAD. You can get the authorization codes, but it seems not to be possible to exchange an authorization code for an access token.
+The Authorization Code grant is supported by AzureAD, but in a somewhat special way. For more information, see [[OAuth 2 in AzureAD]].
 
 ### 1. Client visits the authorization endpoint
 
