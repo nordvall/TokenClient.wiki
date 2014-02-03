@@ -12,6 +12,11 @@ Client credentials | [[Supported|OAuth 2 Client Credentials grant in ACS]]
 Resource owner password credentials | [[Not supported|OAuth 2 Resource Owner Password Credentials grant in ACS]]
 
 
+### Endpoints
+
+Token endpoint: https://abc.accesscontrol.windows.net/v2/oauth2-13/
+No authorization endpoint.
+
 ## Glossary
 
 OAuth 2 term | ACS name
