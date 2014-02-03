@@ -1,7 +1,7 @@
 ## Capabilities
 ADFS plays the **Authorization Server** role in OAuth 2 terms.
 
-ADFS versions prior to 3.0 (Windows Server 2012 R2) have **no support** for OAuth.
+ADFS versions **prior to 3.0** (Windows Server 2012 R2) have **no support** for OAuth.
 
 ### Supported flows
 ADFS 3.0 supports these flows:
