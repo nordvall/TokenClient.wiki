@@ -17,7 +17,10 @@ For the details, see:
 
 ### OAuth Wrap
 
-For the basics, see [[The OAuth Wrap Protocol]].
+This is a deprecated protocol, and is only supported by ACS. Some other Azure services use this protocol though, for example Azure Service Bus.
+
+For more information, see [[The OAuth Wrap Protocol]].
+
 
                                  | ADFS 3.0 | Azure AD | Azure ACS
 ---------------------------------|----------|----------|----------
@@ -26,8 +29,6 @@ Assertion Profile      |     no    |     no    |   ?
 Username and Password Profile  |    no    |     no    |  no
 Web App Profile        |    no     |    no   |  ?
 Rich App Profile    |  no   |   no    |   ?
-
-Requesting tokens with OAuth Wrap is only supported in ACS. Some other Azure services use this protocol though, for example Azure Service Bus.
 
 For the details, see: 
 
