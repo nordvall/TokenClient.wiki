@@ -19,4 +19,4 @@ OAuth 2 term | ACS name
 Resource Server | Relying party
 Client | Service identity
 
-The granted permissions, that means the combination of client, user, resource, and permission scope, are stored in ACS as a Delegation-object.
+The granted permissions, that means the combination of client, user, resource, and permission scope, are stored in ACS as a **Delegation**-object.
