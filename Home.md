@@ -5,10 +5,10 @@ For the basics, see [[The OAuth 2.0 Protocol]].
 
                                  | ADFS 3.0 | Azure AD | Azure ACS
 ---------------------------------|----------|----------|----------
-Authorization Code Grant |     ?    |     yes    |  partly
-Implicit Grant      |     ?    |     no    |   no
+Authorization Code Grant |     yes    |     yes    |  partly
+Implicit Grant      |     no    |     no    |   no
 Resource Owner Credentials Grant  |    no    |     no    |  no
-Client Credentials Grant        |    ?     |    yes   |  yes
+Client Credentials Grant        |    no     |    yes   |  yes
 
 For the details, see: 
 
