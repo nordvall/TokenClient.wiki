@@ -1,4 +1,4 @@
-This flow is supported in ACS, but since OAuth Wrap has been superseded by OAuth 2.0, you should try to move to the OAuth 2.0 Client Credentials Grant instead.
+This flow is supported in ACS, but since OAuth Wrap has been superseded by [[OAuth 2.0|The OAuth 2.0 protocol]], you should try to move to the OAuth 2.0 Client Credentials Grant instead.
 
 Request:
 
