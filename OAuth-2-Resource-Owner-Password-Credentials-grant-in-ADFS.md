@@ -18,4 +18,4 @@ Response:
     "error_description":"MSIS9611: The authorization server does not support the requested grant_type. The authorization server only supports 'authorization_code' or 'refresh_token' as the grant type."}
 
 
-
+For more information, see [[OAuth 2 in ADFS]].
