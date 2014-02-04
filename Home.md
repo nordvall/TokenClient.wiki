@@ -3,12 +3,14 @@
 
 For the basics, see [[OAuth 2 overview]].
 
-                                 | ADFS 3.0 | Azure AD | Azure ACS 
----------------------------------|----------|----------|-----------
-Authorization Code Grant |     yes    |     yes    |  partly   
-Implicit Grant      |     no    |     no    |   no  
-Resource Owner Credentials Grant  |    no    |     no    |  no
-Client Credentials Grant        |    no     |    yes   |  yes
+The table shows how different services are able to play the Authorization Server role in the different OAuth 2 grants.
+
+                                 | ADFS 3.0 | Azure AD | Azure ACS | Thinktecture AuthorizationServer
+---------------------------------|----------|----------|---------------------------------------------
+Authorization Code Grant |     yes    |     yes    |  partly   | yes
+Implicit Grant      |     no    |     no    |   no   | yes
+Resource Owner Credentials Grant  |    no    |     no    |  no | yes
+Client Credentials Grant        |    no     |    yes   |  yes | yes
 
 For the details, see: 
 
