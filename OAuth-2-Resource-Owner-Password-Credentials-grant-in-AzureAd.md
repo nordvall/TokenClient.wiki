@@ -31,6 +31,7 @@ Server response:
         "not_before":"1419265102",
         "resource":"https://localhost:18181",
         "access_token":"*token*",
+        "refresh_token":"*token*",
         "scope":"user_impersonation",
         "pwd_exp":"7804308",
         "pwd_url":"https://portal.microsoftonline.com/ChangePassword.aspx"
