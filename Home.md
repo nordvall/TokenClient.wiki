@@ -9,7 +9,7 @@ The table shows how different services are able to play the Authorization Server
 ---------------------------------|----------|----------|-----------|---------------------------------
 Authorization Code Grant |     yes    |     yes    |  partly   | yes
 Implicit Grant      |     no    |     no    |   no   | yes
-Resource Owner Credentials Grant  |    no    |     no    |  no | yes
+Resource Owner Credentials Grant  |    no    |     yes    |  no | yes
 Client Credentials Grant        |    no     |    yes   |  yes | yes
 
 For the details, see: 
