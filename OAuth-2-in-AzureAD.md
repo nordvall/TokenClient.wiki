@@ -18,7 +18,7 @@ OAuth grant | AzureAD support
 Authorization Code | [[Supported|OAuth 2 Authorization Code grant in AzureAD]]
 Implicit | [[Not supported|OAuth 2 Implicit Grant in AzureAD]]
 Client credentials | [[Supported|OAuth 2 Client Credentials grant in AzureAD]]
-Resource owner password credentials | [[Not supported|OAuth 2 Resource Owner Password Credentials grant in AzureAD]]
+Resource owner password credentials | [[Supported|OAuth 2 Resource Owner Password Credentials grant in AzureAD]]
 
 ### Endpoints
 
