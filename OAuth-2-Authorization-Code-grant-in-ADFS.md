@@ -12,7 +12,7 @@ Parameters
 parameter | value | example
 ----------|-------|--------
 response_type | the OAuth 2 response type | always **code** in this case
-client_id | the Id of the Client wanting an access token, as regiestered in the ClientId parameter when registering the Client in ADFS. | MyClient
+client_id | the Id of the Client wanting an access token, as registered in the ClientId parameter when registering the Client in ADFS. | MyClient
 resource | The resource server that the Client wants an access token to, as registered in the Identifier parameter of the Relying Party trust | https://myapplication
 redirect_uri | The redirect uri that is associated with the Client. Must match the RedirectUri value associated with the Client in ADFS. | https://localhost
 
